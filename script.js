@@ -1,4 +1,4 @@
-const API_URL = 'http://localhost:3000/api/now-playing';
+const API_URL = '/api/now-playing';
 const REFRESH_INTERVAL = 5000; // Refresh every 5 seconds
 
 async function fetchNowPlaying() {

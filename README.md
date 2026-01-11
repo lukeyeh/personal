@@ -75,6 +75,59 @@ npm start
 
 Visit `http://localhost:3000` to see your linktree!
 
+## Deploy to Railway
+
+### Quick Deploy
+
+1. **Create a Railway account** at [railway.app](https://railway.app)
+
+2. **Create a new project** from your GitHub repository
+   - Click "New Project"
+   - Select "Deploy from GitHub repo"
+   - Choose this repository
+   - Railway will auto-detect the Node.js app
+
+3. **Set up Spotify App for Production**
+   - Go to your [Spotify Developer Dashboard](https://developer.spotify.com/dashboard)
+   - Select your app
+   - Click "Edit Settings"
+   - Add your Railway URL to Redirect URIs: `https://your-app.railway.app/callback`
+   - Save settings
+
+4. **Configure Environment Variables in Railway**
+
+   In your Railway project dashboard, add these variables:
+
+   ```
+   SPOTIFY_CLIENT_ID=your_client_id_here
+   SPOTIFY_CLIENT_SECRET=your_client_secret_here
+   SPOTIFY_REDIRECT_URI=https://your-app.railway.app/callback
+   ```
+
+5. **Get Your Refresh Token**
+   - After deployment, visit `https://your-app.railway.app/login`
+   - Authorize with Spotify
+   - Copy the refresh token shown on the page
+   - Add it as a Railway environment variable:
+     ```
+     SPOTIFY_REFRESH_TOKEN=your_refresh_token_here
+     ```
+   - Railway will automatically redeploy
+
+6. **Upload Your Profile Picture** (Optional)
+   - Replace `profile.jpg` in your repository with your own photo
+   - Commit and push the changes
+   - Railway will automatically redeploy
+
+Your app will be live at `https://your-app.railway.app`
+
+### Railway Tips
+
+- Railway automatically detects your `package.json` and runs `npm start`
+- Environment variables can be updated anytime in the Railway dashboard
+- Each push to your connected branch triggers an automatic deployment
+- Railway provides free tier with generous limits for hobby projects
+
 ## Development
 
 For development with auto-reload:

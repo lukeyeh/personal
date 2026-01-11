@@ -87,11 +87,20 @@ app.get('/callback', async (req, res) => {
 
         res.send(`
             <html>
+                <head>
+                    <title>Spotify Authorization Success</title>
+                    <style>
+                        body { font-family: sans-serif; max-width: 800px; margin: 50px auto; padding: 20px; }
+                        pre { background: #f4f4f4; padding: 15px; border-radius: 5px; overflow-x: auto; }
+                        .success { color: #1DB954; }
+                    </style>
+                </head>
                 <body>
-                    <h2>Authorization successful!</h2>
-                    <p>Add this refresh token to your .env file:</p>
-                    <pre style="background: #f4f4f4; padding: 15px; border-radius: 5px;">SPOTIFY_REFRESH_TOKEN=${refresh_token}</pre>
-                    <p>Then restart the server.</p>
+                    <h2 class="success">✓ Authorization successful!</h2>
+                    <p><strong>For local development:</strong> Add this refresh token to your <code>.env</code> file:</p>
+                    <pre>SPOTIFY_REFRESH_TOKEN=${refresh_token}</pre>
+                    <p><strong>For Railway deployment:</strong> Add this as an environment variable named <code>SPOTIFY_REFRESH_TOKEN</code> in your Railway dashboard.</p>
+                    <p>Then restart/redeploy your server.</p>
                 </body>
             </html>
         `);
@@ -140,10 +149,10 @@ app.get('/api/now-playing', async (req, res) => {
     }
 });
 
-app.listen(PORT, () => {
-    console.log(`Server running on http://localhost:${PORT}`);
+app.listen(PORT, '0.0.0.0', () => {
+    console.log(`Server running on port ${PORT}`);
     if (!REFRESH_TOKEN || REFRESH_TOKEN === 'your_refresh_token_here') {
         console.log('\n⚠️  No refresh token found!');
-        console.log(`🔗 Visit http://localhost:${PORT}/login to authorize Spotify\n`);
+        console.log(`🔗 Visit your-app-url/login to authorize Spotify\n`);
     }
 });
